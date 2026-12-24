@@ -1,71 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Sree Lakshmi Addepalli Interactive Website</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="build/botuicustom.min.css">
-  <link rel="stylesheet" href="build/botui-theme-custom.css">
-  <link rel="stylesheet" href="drawer/dist/css/drawer.min.css">
-
- <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.0/jquery.min.js"></script>
- 
-
-<!-- drawer.css -->
-
-<!-- jquery & iScroll -->
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/iScroll/5.2.0/iscroll.min.js"></script>
-<!-- drawer.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/drawer/3.2.2/js/drawer.min.js"></script>
-
-
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sree Lakshmi Addepalli · Senior AI Engineer</title>
+<meta name="description" content="Senior AI Engineer building AI agents that work on real enterprise data. Projects, results and an agent you can ask about the work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body class="drawer drawer--left">
+<body>
+<div class="page">
 
-<label><input type="checkbox"></label>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">SL</span><span>Sree Lakshmi Addepalli</span></div>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="https://github.com/Lakshmiaddepalli">GitHub</a>
+    <button type="button" class="btn ghost" data-open-resume>Request résumé</button>
+  </nav>
+</header>
 
-  <div class="logo"> <a href="https://github.com/Lakshmiaddepalli/Resume/blob/master/slalinkedinresume.pdf" style="color:black; text-decoration:none;" <b> <strong> Sree Lakshmi Addepalli</strong> </b> </a></div>
-  <main class="cover" role="main">
-  
-    <!-- Page content -->
-    <div> <br> </div>
-  <img src="Lakshmi.png" style="width:300px;height:350px;margin-left:40%;border: 2px solid black; border-radius: 50%;">
-  <div class="botui-app-container " id="sreelakshmiaddepalli" >
-  <bot-ui>  </bot-ui>
+<main>
+<section class="hero card" aria-label="Ask my agent">
+  <div class="hero-copy">
+    <p class="eyebrow" id="hero-title"></p>
+    <h1 id="hero-headline"></h1>
+    <p class="lede">Ask about any project, skill or result. It answers from my work and shows the search it ran.</p>
+    <div class="chips" id="chips"></div>
   </div>
-
- <script src="https://cdn.jsdelivr.net/vue/2.0.5/vue.min.js"></script>
-  <script src="build/botui.js"></script>
-  <script src="test.js" type="text/javascript"></script>
-  </main>
-
-<div> <br> </div>
-  <section >
-  <div id="content">
-    <div class="description">
-     <font color="black"> <strong> <a href="https://github.com/Lakshmiaddepalli/Resume/blob/master/slalinkedinresume.pdf">Sree Lakshmi Addepalli</a> is a Software Engineer 💻  with 2 years work experience who is passionate about solving real world problems 💡 and developing end to end solutions at the intersection of Business and Technology. 👩‍💻  <br> She is currently pursuing her Masters in Computer Science from Courant Institute of Mathematical Sciences, New York University 🎓  and is open to discussing new opportunities 🚪. You can shoot her an email at sla410@nyu.edu 📧 <br> You can view her work at <a href="https://github.com/Lakshmiaddepalli">Github</a> and connect to her on <a href="https://www.linkedin.com/in/sree-lakshmi-addepalli/">Linkedin</a> 🔥 </strong> </font>
+  <div class="chat">
+    <div class="chat-head">
+      <div class="chat-title"><span class="dot" aria-hidden="true"></span><h2>Ask my agent</h2></div>
+      <span class="badge" id="mode-badge" hidden></span>
     </div>
-    <div class="description">
-    <font color="black"> <strong> Her Problem Solving skills can be view here at <a href="https://leetcode.com/lakshmiaddepalli/">Leetcode</a> and her Analytical Skills can be viewed on <a href="https://www.kaggle.com/lakshmi6/">Kaggle</a> 🔥 </strong> </font>
+    <div class="thread" id="thread" aria-live="polite"></div>
+    <form class="ask" id="ask-form">
+      <label class="sr-only" for="ask-input">Your question</label>
+      <input id="ask-input" type="text" maxlength="6000" autocomplete="off" placeholder="Ask about a project, skill or result">
+      <button type="submit" class="btn light" id="ask-button">Ask</button>
+    </form>
+  </div>
+</section>
+
+<section class="about-row">
+  <div class="card photo" id="photo"></div>
+  <div class="card about">
+    <h2>About me</h2>
+    <div id="about-text"></div>
+    <div class="actions">
+      <a class="btn primary" id="linkedin-link" href="#">Message me on LinkedIn</a>
+      <button type="button" class="btn ghost" data-open-resume>Request résumé</button>
     </div>
+  </div>
+</section>
+
+<section class="glance" id="glance" aria-label="At a glance"></section>
+
+<section id="projects" class="projects">
+  <h2>Projects</h2>
+  <div id="project-groups"></div>
+</section>
+
+<section id="experience" class="card block">
+  <h2>Experience</h2>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<section class="card block">
+  <h2>Skills</h2>
+  <div class="skills" id="skills"></div>
+</section>
+
+<section class="info-grid" id="info-grid"></section>
+
+<section class="card block" id="testimonials" hidden>
+  <h2>What colleagues say</h2>
+  <div class="quotes" id="quotes"></div>
+</section>
+
+<section class="card cta">
+  <div>
+    <h2>Hiring for an AI engineering role?</h2>
+    <p>Message me on LinkedIn, or request my résumé and I will send it to your work email.</p>
+  </div>
+  <button type="button" class="btn light" data-open-resume>Request résumé</button>
+</section>
+</main>
+
 </div>
 
- 
-  </section>
+<dialog id="case-dialog" aria-labelledby="case-title">
+  <div class="dialog-head">
+    <div><p class="tag" id="case-kind"></p><h2 id="case-title"></h2></div>
+    <button type="button" class="btn ghost" data-close>Close</button>
+  </div>
+  <div class="diagram-box"><div class="diagram" id="case-diagram"></div></div>
+  <div class="case-cols" id="case-cols"></div>
+  <a id="case-link" class="code-link" hidden>View the code on GitHub</a>
+</dialog>
 
+<dialog id="resume-dialog" aria-labelledby="resume-title">
+  <div class="dialog-head">
+    <h2 id="resume-title">Request my résumé</h2>
+    <button type="button" class="btn ghost" data-close>Close</button>
+  </div>
+  <form id="resume-form">
+    <p>Tell me who you are and I will send it to your work email.</p>
+    <label for="rq-name">Your name</label>
+    <input id="rq-name" name="name" type="text" required maxlength="120" autocomplete="name">
+    <label for="rq-email">Work email</label>
+    <input id="rq-email" name="email" type="email" required maxlength="200" autocomplete="email">
+    <label for="rq-role">Company and role you are hiring for</label>
+    <input id="rq-role" name="role" type="text" required maxlength="300">
+    <button type="submit" class="btn primary" id="rq-send">Send request</button>
+  </form>
+  <p id="resume-status" role="status"></p>
+</dialog>
 
-  
-  
-
-
-
+<script type="module" src="app.js"></script>
 </body>
 </html>
-  
-  

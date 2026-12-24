@@ -1,4 +1,5 @@
-# SreeLakshmiAddepalli.github.io
-My Personal Website
+# Sree Lakshmi Addepalli
 
-References - https://botui.org
+My portfolio site: https://lakshmiaddepalli.github.io
+
+Content lives in `data/profile.js`; settings in `config.js`.
