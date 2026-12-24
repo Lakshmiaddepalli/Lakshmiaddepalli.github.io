@@ -24,7 +24,7 @@ function h(tag, attrs = {}, ...children) {
 /* ---------- Static sections ---------- */
 
 function renderProfile() {
-  $("hero-title").textContent = PROFILE.title;
+  $("hero-title").textContent = [PROFILE.title, PROFILE.location].filter(Boolean).join(" · ");
   $("hero-headline").textContent = PROFILE.headline;
   $("linkedin-link").href = PROFILE.links.linkedin;
   $("about-text").append(...PROFILE.about.map((text) => h("p", {}, text)));

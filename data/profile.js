@@ -927,6 +927,7 @@ export const PROFILE = {
   name: "Sree Lakshmi Addepalli",
   pronouns: "she/her",
   title: "Senior AI Engineer",
+  location: "San Francisco Bay Area",
   headline: "I build AI agents that work on real enterprise data.",
   about: [
     "At Yahoo I lead work on Context AI Copilot, an LLM agent that answers questions about Yahoo's data from the trusted enterprise catalog, and own the agentic engineering track of the company-wide Agentic Development Program. Before that I built cloud and data infrastructure at Millennium and Diebold Nixdorf.",
@@ -965,10 +966,11 @@ export const PROFILE = {
     { area: "LLMs and generative AI", items: "Large language models, generative AI, retrieval-augmented generation (RAG), context engineering, LLM evaluation, AI safety and red-teaming, responsible AI" },
     { area: "Machine learning", items: "Deep learning, PyTorch, natural language processing, transformers and BERT, attention, encoder-decoder models, computer vision, image captioning, statistics" },
     { area: "AI developer tools", items: "Claude Code, Cursor, GitHub Copilot, spec-driven workflows" },
-    { area: "Data platforms", items: "Apache Airflow (Cloud Composer, MWAA), Apache Spark, Spark Streaming, Spark SQL, Flink, Hadoop, Hive, HDFS, BigQuery, Dataflow, Dataproc, EMR, ETL, DataHub, Cloud Spanner" },
-    { area: "Cloud and infrastructure", items: "AWS, Google Cloud, Azure, Kubernetes, Docker, Rancher, Terraform, Jenkins, TeamCity, Datadog, Opsgenie, monitoring and logging, cloud security, microservices, distributed systems" },
+    { area: "Data platforms", items: "Apache Airflow (Cloud Composer, MWAA), Apache Spark, Spark Streaming, Spark SQL, Flink, Hadoop, MapReduce, Hive, Pig, Oozie, ZooKeeper, HDFS, BigQuery, Dataflow, Dataproc, EMR, ETL, DataHub, Cloud Spanner" },
+    { area: "Cloud and infrastructure", items: "AWS, Google Cloud, Azure, Kubernetes, Docker, Rancher, Terraform, Jenkins, TeamCity, Datadog, Opsgenie, monitoring and logging, cloud security, cloud storage, DevOps, microservices, distributed systems" },
     { area: "Languages", items: "Python, Java, Scala, C#, C, C++, JavaScript, Node.js, .NET, PowerShell, AngularJS" },
-    { area: "Working with people", items: "Leadership, team building, presentations, storytelling" },
+    { area: "Software engineering", items: "Software design, algorithms, databases, testing, debugging, version control (Git), agile, research and scientific papers, FinTech, information systems, RapidMiner, Smartsheet" },
+    { area: "Working with people", items: "Leadership, management, team building, organization, presentations, storytelling, customer interaction" },
   ],
   sections: [
     { id: "open-source", title: "Open source", items: [
@@ -988,6 +990,8 @@ export const PROFILE = {
       { text: "Best Team in Software Development, IDC Mumbai, and Certificate of Appreciation, Diebold Nixdorf, 2017" },
       { text: "Best Technical Paper, 1st place twice, CSI-VESIT 2014 and 2015" },
       { text: "INSPIRE Scholarship, Government of India: top 1% of the Maharashtra State Board" },
+      { text: "Techtrix technical event winner, ISTE, 2014" },
+      { text: "ISTE project competition runner-up for an RFID library system, 2014" },
     ] },
     { id: "community", title: "Community", items: [
       { text: "Airflow Summit 2025, Seattle: 1 of 5 volunteers selected" },
@@ -1021,6 +1025,16 @@ export const PROFILE = {
       { text: "MS in Computer Science (Artificial Intelligence and Big Data), NYU Courant, 2018 – 2020 · GPA 3.67" },
       { text: "BE in Computer Engineering, University of Mumbai (VESIT), 2012 – 2016 · top 10% of the department" },
       { text: "IJCA 2016 paper, published as an undergraduate and later cited in IEEE research", href: "https://www.ijcaonline.org/research/volume138/number3/addepalli-2016-ijca-908757.pdf" },
+      { text: "HSC Science, Pace Junior Science College, 2010 – 2012 · 88.5%" },
+      { text: "CBSE Class 10, Apeejay School, 2000 – 2010 · CGPA 10/10 (95.2%)" },
+    ] },
+    { id: "beyond-work", title: "Beyond work", items: [
+      { text: "UNICEF USA: recurring supporter since 2019" },
+      { text: "Milaap: contributed to food and medical-care campaigns, 2017" },
+      { text: "Swachh Bharat cleanup drive volunteer with VESIT's Social Responsibility Team, 2015" },
+      { text: "Captained the college throwball team to two straight Sphurti titles" },
+      { text: "Handball: national-level winner at the CBSE meet" },
+      { text: "CSI, IEEE and ISTE member; Bitcoin article published in the ISTE technical magazine" },
     ] },
   ],
   // Add recommendations here once the people quoted have agreed to appear on the site:
