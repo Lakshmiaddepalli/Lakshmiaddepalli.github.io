@@ -558,6 +558,237 @@ const PROJECTS = [
     }
   },
   {
+    "id": "vqa",
+    "group": 1,
+    "kind": "Research survey",
+    "title": "Visual question answering survey",
+    "summary": "Surveyed and compared visual question answering systems, from baselines to state of the art.",
+    "steps": [
+      "Image + question",
+      "CNN",
+      "LSTM + attention",
+      "Answer"
+    ],
+    "highlight": 2,
+    "metric": "",
+    "metricCaption": "",
+    "problem": "",
+    "approach": "A survey at the intersection of computer vision, NLP and deep learning, comparing CNN, LSTM and attention-based models.",
+    "result": "",
+    "link": "",
+    "diagram": {
+      "inputs": [
+        {
+          "text": "Image",
+          "label": "sees"
+        },
+        {
+          "text": "Question",
+          "label": "asks"
+        }
+      ],
+      "core": {
+        "title": "VQA systems",
+        "sub": "CNNs · LSTMs · attention"
+      },
+      "branch": null,
+      "outputs": [
+        {
+          "text": "Answer",
+          "label": "answers"
+        }
+      ]
+    }
+  },
+  {
+    "id": "nlp",
+    "group": 1,
+    "kind": "NLP",
+    "title": "POS tagger and named entity recognizer",
+    "summary": "A part-of-speech tagger and an end-to-end named entity recognizer.",
+    "steps": [
+      "Text",
+      "HMM + Viterbi",
+      "Maximum Entropy",
+      "Tags + entities"
+    ],
+    "highlight": 1,
+    "metric": "",
+    "metricCaption": "",
+    "problem": "",
+    "approach": "Part-of-speech tagging with Viterbi over Hidden Markov Models, handling unknown words via hapax legomena. Named entity recognition with a Maximum Entropy classifier, boosted with word embeddings and k-means binarization.",
+    "result": "",
+    "link": "",
+    "diagram": {
+      "inputs": [
+        {
+          "text": "Text",
+          "label": "reads"
+        }
+      ],
+      "core": {
+        "title": "Tagger + recognizer",
+        "sub": "HMM Viterbi · Maximum Entropy"
+      },
+      "branch": {
+        "title": "Word embeddings",
+        "sub": "k-means binarization",
+        "label": "features"
+      },
+      "outputs": [
+        {
+          "text": "Part-of-speech tags",
+          "label": "tags"
+        },
+        {
+          "text": "Named entities",
+          "label": "finds"
+        }
+      ]
+    }
+  },
+  {
+    "id": "cv",
+    "group": 1,
+    "kind": "Computer vision",
+    "title": "Image classifiers in PyTorch",
+    "summary": "Three image classifiers: MNIST digits, CIFAR-10 and German traffic signs.",
+    "steps": [
+      "Images",
+      "Augmentation",
+      "CNN / STN",
+      "Class"
+    ],
+    "highlight": 2,
+    "metric": "",
+    "metricCaption": "",
+    "problem": "",
+    "approach": "CNNs for MNIST digits and CIFAR-10, and a Spatial Transformer Network with data augmentation for German Traffic Sign Recognition (GTSRB).",
+    "result": "",
+    "link": "",
+    "diagram": {
+      "inputs": [
+        {
+          "text": "MNIST + CIFAR-10",
+          "label": "trains on"
+        },
+        {
+          "text": "Traffic signs (GTSRB)",
+          "label": "trains on"
+        }
+      ],
+      "core": {
+        "title": "Image classifiers",
+        "sub": "CNNs in PyTorch"
+      },
+      "branch": {
+        "title": "Spatial Transformer Network",
+        "sub": "with data augmentation",
+        "label": "traffic signs"
+      },
+      "outputs": [
+        {
+          "text": "Predicted class",
+          "label": "predicts"
+        }
+      ]
+    }
+  },
+  {
+    "id": "hpml",
+    "group": 1,
+    "kind": "High performance ML",
+    "title": "Multi-GPU deep learning training",
+    "summary": "Scaled deep learning training across multiple GPUs.",
+    "steps": [
+      "CIFAR data",
+      "Distributed SGD",
+      "Multiple GPUs",
+      "Profiling"
+    ],
+    "highlight": 1,
+    "metric": "",
+    "metricCaption": "",
+    "problem": "",
+    "approach": "Distributed SGD on a multi-GPU setup with CIFAR, profiling the impact of hyperparameters with PyTorch parallel frameworks, CUDA and cuDNN.",
+    "result": "",
+    "link": "",
+    "diagram": {
+      "inputs": [
+        {
+          "text": "CIFAR dataset",
+          "label": "trains on"
+        }
+      ],
+      "core": {
+        "title": "Distributed SGD",
+        "sub": "PyTorch parallel frameworks"
+      },
+      "branch": {
+        "title": "Multi-GPU setup",
+        "sub": "CUDA · cuDNN",
+        "label": "runs on"
+      },
+      "outputs": [
+        {
+          "text": "Trained model",
+          "label": "trains"
+        },
+        {
+          "text": "Hyperparameter profile",
+          "label": "profiles"
+        }
+      ]
+    }
+  },
+  {
+    "id": "rcc",
+    "group": 1,
+    "kind": "Distributed systems",
+    "title": "Replicated distributed database",
+    "summary": "A replicated distributed database built from scratch in Python.",
+    "steps": [
+      "Transactions",
+      "Concurrency control",
+      "Replication",
+      "Recovery"
+    ],
+    "highlight": 1,
+    "metric": "",
+    "metricCaption": "",
+    "problem": "",
+    "approach": "Multi-version concurrency control, deadlock detection, replication and failure recovery, in object-oriented Python.",
+    "result": "",
+    "link": "",
+    "diagram": {
+      "inputs": [
+        {
+          "text": "Transactions",
+          "label": "submits"
+        }
+      ],
+      "core": {
+        "title": "Replicated database",
+        "sub": "multi-version concurrency control"
+      },
+      "branch": {
+        "title": "Replicas",
+        "sub": "replication and failure recovery",
+        "label": "replicates"
+      },
+      "outputs": [
+        {
+          "text": "Committed transactions",
+          "label": "commits"
+        },
+        {
+          "text": "Deadlocks detected",
+          "label": "detects"
+        }
+      ]
+    }
+  },
+  {
     "id": "s3sync",
     "group": 2,
     "kind": "Millennium · Cloud framework",
@@ -708,27 +939,36 @@ export const PROFILE = {
   glance: [
     { value: "8+ years", caption: "Building software, from banking and hedge-fund infrastructure to AI agents" },
     { value: "4 companies", caption: "Yahoo, Credit Suisse, Millennium and Diebold Nixdorf" },
-    { value: "15 projects", caption: "Agents, platforms and research, each with its own results below" },
+    { value: "20 projects", caption: "Agents, platforms and research, each with its own results below" },
     { value: "2 AI awards", caption: "Best Use of Yahoo AI 2026 and Coolest Learning Award 2025" },
-    { value: "14,752", caption: "Followers on LinkedIn" },
+    { value: "14,753", caption: "Followers on LinkedIn" },
   ],
   groups: [
     { title: "At Yahoo", caption: "Agents, developer tooling and data platforms · 2022 – present" },
-    { title: "At NYU Courant", caption: "Research and course projects · 2018 – 2020" },
+    { title: "At NYU Courant", caption: "Research and course projects in AI, vision, NLP and systems · 2018 – 2020" },
     { title: "Earlier roles and hackathons", caption: "Millennium, Diebold Nixdorf and BCG DV Hacks" },
   ],
   experience: [
-    { dates: "2022 – Present", org: "Yahoo", role: "Senior Software AI Engineer", note: "Context AI Copilot, the agentic engineering track, Airflow Cloud Commons.", current: true },
+    { dates: "2022 – Present", org: "Yahoo", role: "Senior Software AI Engineer", note: "Context AI Copilot, the agentic engineering track and its harness used by ~14 teams, Airflow Cloud Commons, and the multi-cloud migration of Yahoo's identity and access app.", current: true },
+    { dates: "Oct 2024 – Present", org: "Open source", role: "Contributor", note: "GenAI safety and agent infrastructure: Microsoft PyRIT (merged), NYU Deep Learning course materials (merged)." },
     { dates: "May 2022 – Sep 2022", org: "Credit Suisse", role: "Software Engineer", note: "Quant risk data calculation platform, with the London quant team." },
-    { dates: "2020 – 2022", org: "Millennium", role: "Software Engineer", note: "Elasticsearch high availability, self-healing Jenkins CI on AWS, security alerting. Joined after a 2019 internship." },
-    { dates: "2018 – 2020", org: "NYU Courant", role: "MS in Computer Science", note: "Graduate teaching assistant for Big Data Application Development." },
-    { dates: "2016 – 2018", org: "Diebold Nixdorf", role: "Software Engineer II", note: "Azure migration, CI/CD and ATM analytics for Vynamic Insights." },
+    { dates: "2020 – 2022", org: "Millennium", role: "Software Engineer", note: "Elasticsearch high availability through data-center outages, self-healing Jenkins CI on AWS, real-time security alerting, Datadog and Chef across hundreds of servers." },
+    { dates: "2019 – 2020", org: "NYU Courant", role: "Graduate Teaching Assistant", note: "Big Data Application Development with Prof. Suzanne McIntosh: Spark, Scala and PySpark projects on real datasets." },
+    { dates: "Jun 2019 – Aug 2019", org: "Millennium", role: "Software Engineer Intern", note: "Built S3Sync, firm-wide log archival on AWS S3. Selected as 1 of 40 interns; earned a full-time return offer." },
+    { dates: "Jan 2019 – Aug 2019", org: "NYU Graduate School of Arts and Science", role: "Graduate Student Assistant (Webmaster)", note: "Ran the NYU Linguistics Department website." },
+    { dates: "Jan 2018", org: "Indian Institute of Management, Lucknow", role: "Data Science Intern (ML)", note: "Predicted BigMart item sales with Random Forest and linear regression in R; analysed Harvard Business School cases." },
+    { dates: "2016 – 2018", org: "Diebold Nixdorf", role: "Software Engineer II", note: "Azure migration, CI/CD built single-handedly, and ETL and streaming analytics on ATM logs for Vynamic Insights." },
+    { dates: "Jun 2015 – Jul 2015", org: "Jio", role: "Data Engineer Intern", note: "SAP BusinessObjects dashboards on sales drivers for the 4G service." },
   ],
   skills: [
-    { area: "Agentic AI", items: "AI agents, multi-agent systems, MCP, tool use, agent evaluation" },
-    { area: "Context engineering", items: "RAG, enterprise catalogs, lineage, knowledge graphs" },
+    { area: "Agentic AI", items: "AI agents, agentic AI development, multi-agent systems, Model Context Protocol (MCP), tool use, prompt engineering, agent evaluation" },
+    { area: "LLMs and generative AI", items: "Large language models, generative AI, retrieval-augmented generation (RAG), context engineering, LLM evaluation, AI safety and red-teaming, responsible AI" },
+    { area: "Machine learning", items: "Deep learning, PyTorch, natural language processing, transformers and BERT, attention, encoder-decoder models, computer vision, image captioning, statistics" },
     { area: "AI developer tools", items: "Claude Code, Cursor, GitHub Copilot, spec-driven workflows" },
-    { area: "Data and cloud platforms", items: "Airflow, Spark, BigQuery, AWS, GCP, Azure" },
+    { area: "Data platforms", items: "Apache Airflow (Cloud Composer, MWAA), Apache Spark, Spark Streaming, Spark SQL, Flink, Hadoop, Hive, HDFS, BigQuery, Dataflow, Dataproc, EMR, ETL, DataHub, Cloud Spanner" },
+    { area: "Cloud and infrastructure", items: "AWS, Google Cloud, Azure, Kubernetes, Docker, Rancher, Terraform, Jenkins, TeamCity, Datadog, Opsgenie, monitoring and logging, cloud security, microservices, distributed systems" },
+    { area: "Languages", items: "Python, Java, Scala, C#, C, C++, JavaScript, Node.js, .NET, PowerShell, AngularJS" },
+    { area: "Working with people", items: "Leadership, team building, presentations, storytelling" },
   ],
   sections: [
     { id: "open-source", title: "Open source", items: [
@@ -737,27 +977,38 @@ export const PROFILE = {
       { text: "Contributing next to the MCP Python SDK, DataHub MCP server and Apache Airflow AI provider" },
     ] },
     { id: "awards", title: "Awards", items: [
-      { text: "Best Use of Yahoo AI, company-wide AI hackathon, May 2026" },
-      { text: "Coolest Learning Award, CTO Innovation Day, Dec 2025" },
-      { text: "Full scholarship to Grace Hopper Celebration 2024" },
+      { text: "Best Use of Yahoo AI, Rising ERG AI Hackathon, May 2026" },
+      { text: "Coolest Learning Award, Central Tech CTO Innovation Day, Dec 2025" },
+      { text: "Full scholarship to Grace Hopper Celebration 2024, representing Yahoo" },
+      { text: "GenAI Megathon 2023: LLM backend for Product Review Hub, demoed to Yahoo Search leadership" },
       { text: "Women in Computer Vision sponsorship for CVPR 2021" },
-      { text: "Selected as 1 of 40 interns at Millennium" },
-      { text: "Best Team in Software Development, IDC Mumbai, 2017" },
+      { text: "Selected as 1 of 40 interns at Millennium, 2019" },
+      { text: "Facebook × Udacity PyTorch Scholar, 2018" },
+      { text: "Hackathon runner-up across Diebold Nixdorf sites, 2018" },
+      { text: "Best Team in Software Development, IDC Mumbai, and Certificate of Appreciation, Diebold Nixdorf, 2017" },
+      { text: "Best Technical Paper, 1st place twice, CSI-VESIT 2014 and 2015" },
+      { text: "INSPIRE Scholarship, Government of India: top 1% of the Maharashtra State Board" },
     ] },
     { id: "community", title: "Community", items: [
-      { text: "Airflow Summit 2025: 1 of 5 volunteers selected" },
-      { text: "Grace Hopper Celebration 2025 proposal reviewer" },
+      { text: "Airflow Summit 2025, Seattle: 1 of 5 volunteers selected" },
+      { text: "Grace Hopper Celebration 2025 technical proposal reviewer" },
       { text: "VTHacks 12 judge, Virginia Tech, 2024" },
+      { text: "Women in Data Science (WiDS) Worldwide member, 2024 – present" },
       { text: "Grace Hopper Open Source Day mentor, 2023" },
-      { text: "Coursera community mentor, AngularJS course, 2017" },
+      { text: "Website developer for Indian Women in Computing, 2020 – present", href: "https://www.indianwic.org/our-team" },
+      { text: "Hopper volunteer, virtual Grace Hopper Celebration 2020" },
+      { text: "Coursera community mentor, Johns Hopkins AngularJS course, 2017" },
+      { text: "JPMorgan Code for Good 2015: site-monitoring prototype for Happy Hearts Foundation" },
     ] },
     { id: "conferences", title: "Conferences", items: [
-      { text: "AWS re:Invent 2026, Las Vegas" },
-      { text: "Microsoft Ignite 2026" },
-      { text: "Data + AI Summit 2026, San Francisco" },
-      { text: "Google Cloud Next 2026, Las Vegas" },
-      { text: "Nvidia GTC 2026, San Jose" },
+      { text: "AWS re:Invent 2026, Las Vegas: agentic AI on AWS, Bedrock, data platforms at scale" },
+      { text: "Microsoft Ignite 2026: AI agents, developer tooling, enterprise AI adoption" },
+      { text: "Data + AI Summit 2026, San Francisco: agents on enterprise data, AI/ML infrastructure" },
+      { text: "Google Cloud Next 2026, Las Vegas: generative AI apps and agents on GCP" },
+      { text: "Nvidia GTC 2026, San Jose: LLMs and GPU-accelerated production AI" },
       { text: "Airflow Summit 2025, Seattle" },
+      { text: "Grace Hopper Celebration 2024, Philadelphia" },
+      { text: "CVPR 2021" },
     ] },
     { id: "certifications", title: "Certifications", items: [
       { text: "Transformer Models and BERT Model, Google Cloud, 2023" },
@@ -767,9 +1018,9 @@ export const PROFILE = {
       { text: "Introduction to Generative AI Studio, Google Cloud, 2023" },
     ] },
     { id: "education", title: "Education and publication", items: [
-      { text: "MS in Computer Science, NYU Courant, 2018 – 2020" },
-      { text: "BE in Computer Engineering, University of Mumbai, 2012 – 2016" },
-      { text: "IJCA 2016 paper: customer satisfaction and product recommendation framework for e-commerce", href: "https://www.ijcaonline.org/research/volume138/number3/addepalli-2016-ijca-908757.pdf" },
+      { text: "MS in Computer Science (Artificial Intelligence and Big Data), NYU Courant, 2018 – 2020 · GPA 3.67" },
+      { text: "BE in Computer Engineering, University of Mumbai (VESIT), 2012 – 2016 · top 10% of the department" },
+      { text: "IJCA 2016 paper, published as an undergraduate and later cited in IEEE research", href: "https://www.ijcaonline.org/research/volume138/number3/addepalli-2016-ijca-908757.pdf" },
     ] },
   ],
   // Add recommendations here once the people quoted have agreed to appear on the site:

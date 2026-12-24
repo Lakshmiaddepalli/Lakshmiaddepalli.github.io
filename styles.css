@@ -127,7 +127,12 @@ main { display: flex; flex-direction: column; gap: 20px; }
 .job .note { color: var(--muted); }
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
 .skills div { display: flex; flex-direction: column; gap: 4px; }
+.skills { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.skills div { gap: 10px; }
 .skills h3 { font-size: 17px; }
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tags li { font-size: 13px; background: var(--ground); border-radius: 8px; padding: 5px 10px; }
+.skills div:nth-child(-n+3) .tags li { background: var(--accent-soft); color: #2B2990; }
 .skills p { font-size: 14px; color: var(--muted); }
 .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
 .info-grid h3 { font-size: 21px; margin-bottom: 12px; }

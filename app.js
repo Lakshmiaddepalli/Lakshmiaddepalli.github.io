@@ -48,7 +48,10 @@ function renderProfile() {
     ),
   );
 
-  $("skills").append(...PROFILE.skills.map((s) => h("div", {}, h("h3", {}, s.area), h("p", {}, s.items))));
+  $("skills-list").append(...PROFILE.skills.map((s) =>
+    h("div", {}, h("h3", {}, s.area),
+      // Split on commas, but not the ones inside brackets.
+      h("ul", { class: "tags" }, s.items.split(/,\s*(?![^(]*\))/).map((item) => h("li", {}, item))))));
 
   $("info-grid").append(
     ...PROFILE.sections.map((section) =>
@@ -473,3 +476,6 @@ document.querySelectorAll("[data-close]").forEach((button) => button.addEventLis
 document.querySelectorAll("dialog").forEach((dialog) =>
   dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); }));
 $("resume-form").addEventListener("submit", sendResumeRequest);
+
+// The sections are drawn by this script, so a link like #skills has to be followed again once they exist.
+if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
