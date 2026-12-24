@@ -288,44 +288,166 @@ async function askAgent() {
   return body;
 }
 
-/** Demo mode: plain keyword search in the browser, used until the agent Worker is connected. */
+/* ---------- Built-in answers (no AI service): intent matching over the profile data ---------- */
+
+const STOP = new Set(("what has have does did do the with and for sree built build about how can you her she tell show me any is are to of in a an my on at it this that we our will be or as from by who which when where your their they them more need needs looking experience experienced years year work working role team strong plus must should ability using use used knowledge skills skill etc including such know knows senior engineer engineers hiring hire desirable code new help good great").split(" "));
+/** True when the word, or a close form of it ("agents"/"agent", "evaluate"/"evaluation"), is among the text's words. */
+function mentions(textWords, word) {
+  if (textWords.has(word)) return true;
+  if (word.length < 5) return false;
+  const prefix = word.slice(0, Math.min(6, word.length - 1));
+  for (const t of textWords) if (t.startsWith(prefix)) return true;
+  return false;
+}
+const wordSet = (text) => new Set(text.toLowerCase().split(/[^a-z0-9+#]+/).filter(Boolean));
+const tokens = (text) => [...new Set(text.toLowerCase().split(/[^a-z0-9+#]+/).filter((w) => w.length > 1 && !STOP.has(w)))];
+let lastProject = null; // lets "tell me more" and "how does it work" follow on from the previous answer
+
+function projectText(p) {
+  const d = p.diagram;
+  return [p.title, p.kind, p.summary, p.problem, p.approach, p.result, p.steps.join(" "), d.core.sub,
+    d.branch ? `${d.branch.title} ${d.branch.sub} ${d.branch.label}` : "", ...d.outputs.map((o) => o.text)].join(" ").toLowerCase();
+}
+
+function rankProjects(words) {
+  return PROFILE.projects
+    .map((p) => { const text = wordSet(projectText(p)); return { p, hits: words.filter((w) => mentions(text, w)) }; })
+    .filter((x) => x.hits.length)
+    .sort((a, b) => b.hits.length - a.hits.length);
+}
+
+const oneLine = (p) => `${p.title}: ${p.summary}${p.metric ? ` (${p.metric} ${p.metricCaption})` : ""}`;
+
+function describeProject(p, how) {
+  const d = p.diagram;
+  lastProject = p;
+  const parts = [`${p.title} (${PROFILE.groups[p.group].title}). ${p.summary}`];
+  if (how) {
+    parts.push(`Flow: ${d.inputs.map((i) => i.text).join(" + ")} → ${d.core.title} (${d.core.sub})` +
+      (d.branch ? ` ⇄ ${d.branch.title} (${d.branch.label})` : "") +
+      ` → ${d.outputs.map((o) => o.text).join(" + ")}.`);
+    if (p.approach) parts.push(p.approach);
+  } else {
+    if (p.problem) parts.push(`Problem: ${p.problem}`);
+    if (p.approach) parts.push(`Approach: ${p.approach}`);
+    if (p.result) parts.push(`Result: ${p.result}`);
+  }
+  return { tools: [`get_project("${p.id}")`], show: [p.id], reply: parts.join("\n") };
+}
+
+function sectionAnswer(id, intro) {
+  const section = PROFILE.sections.find((s) => s.id === id);
+  return { tools: [`get_profile("${id}")`], reply: `${intro}\n${section.items.map((i) => `• ${i.text}`).join("\n")}` };
+}
+
+function matchJob(text) {
+  const words = tokens(text);
+  const ranked = rankProjects(words).slice(0, 4);
+  const skillHits = PROFILE.skills
+    .map((s) => ({ s, hits: words.filter((w) => mentions(wordSet(`${s.area} ${s.items}`), w)) }))
+    .filter((x) => x.hits.length);
+  if (!ranked.length && !skillHits.length) {
+    return { tools: ["match_job_description(text)"],
+      reply: "I could not find an overlap between that text and Sree's projects or skills. Paste the full description, or ask about a technology directly." };
+  }
+  const lines = ["Where this role overlaps with Sree's work:"];
+  for (const { p, hits } of ranked) lines.push(`• ${p.title} — matches ${hits.slice(0, 5).join(", ")}. ${p.result || p.summary}`);
+  if (skillHits.length) lines.push(`Skill areas that match: ${skillHits.map((x) => x.s.area).join(", ")}.`);
+  lines.push("This is a keyword match, so ask Sree on LinkedIn about anything it missed.");
+  return { tools: ["match_job_description(text)"], show: ranked.map((x) => x.p.id), reply: lines.join("\n") };
+}
+
 function demoAnswer(question) {
-  const q = question.toLowerCase();
-  if (/r[ée]sum[ée]|\bcv\b/.test(q)) {
-    return { tools: ["offer_resume_request()"], action: "resume",
-      reply: "Résumés are shared on request. Use the button below to ask Sree for it." };
+  const q = question.toLowerCase().trim();
+  const has = (pattern) => pattern.test(q);
+
+  if (q.length > 280) return matchJob(question);
+  if (has(/job description|\bjd\b/)) {
+    return { tools: ["match_job_description()"], reply: "Paste the job description here and I will show which projects and skills overlap with it." };
   }
-  if (/job description|\bjd\b/.test(q) && q.length < 80) {
-    return { tools: ["match_job_description()"],
-      reply: "Paste the job description here and I will list the projects that overlap with it most." };
+  if (has(/r[ée]sum[ée]|\bcv\b/)) {
+    return { tools: ["offer_resume_request()"], action: "resume", reply: "Résumés are shared on request. Use the button below to ask Sree for it." };
   }
-  const stop = new Set(["what", "has", "have", "does", "did", "the", "with", "and", "for", "sree", "built", "build", "about", "how", "can", "you", "her", "she", "tell", "show", "me", "any", "is", "are", "to", "of", "in", "a", "an", "my"]);
-  const words = q.split(/[^a-z0-9+#.]+/).filter((w) => w.length > 1 && !stop.has(w));
-  const uniqueWords = [...new Set(words)];
-  const scored = PROFILE.projects
-    .map((p) => {
-      const d = p.diagram;
-      const text = [p.title, p.kind, p.summary, p.approach, p.result, p.steps.join(" "), d.core.sub, d.branch?.label ?? "",
-        d.branch?.title ?? "", ...d.outputs.map((o) => o.text)].join(" ").toLowerCase();
-      // Compare on the first six letters so "evaluate" finds "evaluation" and "agents" finds "agent".
-      return { p, score: uniqueWords.reduce((n, w) => n + (text.includes(w.slice(0, 6)) ? 1 : 0), 0) };
-    })
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3);
-  const tools = [words.length > 6 ? "match_job_description(text)" : `search_projects(${JSON.stringify(words.join(" "))})`];
-  if (!scored.length) {
-    return { tools, reply: "I search Sree's projects by keyword and found no match for that. Try a technology such as MCP, Airflow, Spark or evaluation." };
+  if (has(/^(hi|hello|hey|hola|good (morning|afternoon|evening))\b/)) {
+    return { reply: "Hello. I can tell you about Sree's projects, experience, skills, awards and education, or check a job description against her work. What would you like to know?" };
   }
-  const lines = scored.map(({ p }) => `${p.title}: ${p.summary}${p.metric ? ` (${p.metric} ${p.metricCaption})` : ""}`);
-  return { tools, show: scored.map(({ p }) => p.id), reply: `Closest projects:\n${lines.join("\n")}` };
+  if (has(/salary|compensation|visa|sponsor|relocat|notice period|\bage\b|address|phone|email/)) {
+    return { reply: "I don't have that information. The best way to ask Sree directly is a message on LinkedIn.", tools: [] };
+  }
+  if (has(/contact|reach|hire|hiring|interview|get in touch|connect|available|linkedin/)) {
+    return { tools: ['get_profile("contact")'], action: "resume",
+      reply: `The best way to reach Sree is a LinkedIn message: ${PROFILE.links.linkedin}\nYou can also request her résumé below.` };
+  }
+
+  // A named project, or a follow-up about the previous one.
+  const named = PROFILE.projects.find((p) => {
+    const title = p.title.toLowerCase();
+    const short = title.replace(/\b(agent|connector|workflows|vs deep rl| for datahub)\b/g, "").trim();
+    return q.includes(title) || (short.length > 4 && q.includes(short)) || q.includes(p.id + " ") ;
+  });
+  const asksHow = has(/how (does|did|do)|architecture|work(s|ed)?\b|under the hood|design|diagram|built\?/);
+  if (named) return describeProject(named, asksHow && !has(/evaluate/));
+  if (lastProject && has(/^(tell me more|more|go on|details?|and\b|what about it|how (does|did) (it|that) work|the (result|problem|approach)|why)/)) {
+    return describeProject(lastProject, asksHow);
+  }
+
+  if (has(/award|prize|recogni|hackathon win|won\b/)) return sectionAnswer("awards", "Sree's awards:");
+  if (has(/open.?source|contribut|pull request|\bpr\b/)) return sectionAnswer("open-source", "Sree's open source work:");
+  if (has(/educat|degree|master|universit|nyu|study|studied|paper|publication|publish/)) return sectionAnswer("education", "Education and publication:");
+  if (has(/certif/)) return sectionAnswer("certifications", "Certifications:");
+  if (has(/conference|summit|speak|talk/)) return sectionAnswer("conferences", "Conferences Sree has attended:");
+  if (has(/communit|mentor|volunteer|judge|women/)) return sectionAnswer("community", "Community work:");
+
+  const company = PROFILE.experience.find((job) => q.includes(job.org.toLowerCase().split(" ")[0]));
+  if (company && !has(/project|built|build/)) {
+    const group = PROFILE.groups.findIndex((g) => g.title.toLowerCase().includes(company.org.toLowerCase().split(" ")[0]));
+    const projects = group >= 0 ? PROFILE.projects.filter((p) => p.group === group) : PROFILE.projects.filter((p) => projectText(p).includes(company.org.toLowerCase()));
+    return { tools: [`get_profile("experience", "${company.org}")`], show: projects.slice(0, 4).map((p) => p.id),
+      reply: `${company.org}, ${company.dates}: ${company.role}. ${company.note}` + (projects.length ? `\nProjects there: ${projects.map((p) => p.title).join(", ")}.` : "") };
+  }
+  if (has(/experience|background|career|worked|work history|companies|how long|how many years|current(ly)? (role|job|work)|where does|does she work/)) {
+    return { tools: ['get_profile("experience")'],
+      reply: `Sree has ${PROFILE.glance[0].value} of software engineering experience:\n${PROFILE.experience.map((j) => `• ${j.dates}: ${j.role}, ${j.org}`).join("\n")}` };
+  }
+  if (has(/skill|tech stack|technolog|tools|languages|good at|strength|expert/)) {
+    return { tools: ['get_profile("skills")'], reply: `Sree's main skill areas:\n${PROFILE.skills.map((s) => `• ${s.area}: ${s.items}`).join("\n")}` };
+  }
+  if (has(/who is|about (sree|her|you)|introduc|summary|summari[sz]e|overview|tell me about sree|what does (sree|she) do/)) {
+    return { tools: ['get_profile("about")'], reply: `${PROFILE.name} is a ${PROFILE.title} with ${PROFILE.glance[0].value} of experience. In her words: "${PROFILE.about[0]}"` };
+  }
+  if (has(/\b(best|top|favou?rite|main|biggest|impressive|proud)\b.*\b(projects?|work)\b|\b(all|list|how many)\b.*\bprojects?\b|^(what|which) projects|^projects?\??$/)) {
+    const top = has(/best|top|favou?rite|main|biggest|impressive/) ? PROFILE.projects.filter((p) => p.group === 0).slice(0, 4) : null;
+    if (top) return { tools: ["search_projects(featured)"], show: top.map((p) => p.id), reply: `The work Sree leads with:\n${top.map((p) => `• ${oneLine(p)}`).join("\n")}` };
+    return { tools: ["list_projects()"],
+      reply: PROFILE.groups.map((g, i) => `${g.title}: ${PROFILE.projects.filter((p) => p.group === i).map((p) => p.title).join(", ")}.`).join("\n") + "\nName one and I will go into detail." };
+  }
+
+  // Otherwise: search the projects for the topic.
+  const words = tokens(q);
+  const ranked = rankProjects(words).slice(0, 3);
+  const tools = [`search_projects(${JSON.stringify(words.join(" "))})`];
+  const skill = PROFILE.skills.find((sk) => words.some((w) => mentions(wordSet(sk.items), w)));
+  if (!ranked.length && skill) {
+    return { tools: ['get_profile("skills")'], reply: `Yes, that is part of Sree's ${skill.area} work: ${skill.items}.` };
+  }
+  if (!ranked.length) {
+    return { tools, reply: "I did not find that in Sree's projects. Try a technology (MCP, Airflow, Spark, evaluation), a company, or ask about her experience, skills or awards." };
+  }
+  if (ranked.length === 1 || ranked[0].hits.length > ranked[1].hits.length + 1) {
+    const answer = describeProject(ranked[0].p, asksHow);
+    return { ...answer, tools: [...tools, ...answer.tools] };
+  }
+  lastProject = ranked[0].p;
+  const topic = words.filter((w) => ranked.some((r) => r.hits.includes(w))).join(", ");
+  return { tools, show: ranked.map((x) => x.p.id),
+    reply: `Projects that involve ${topic}:\n${ranked.map(({ p }) => `• ${oneLine(p)}`).join("\n")}\nName one for the details, or open its case study below.` };
 }
 
 function setUpChat() {
   if (!CONFIG.AGENT_URL) {
     const badge = $("mode-badge");
     badge.hidden = false;
-    badge.textContent = "Project search";
+    badge.textContent = "Answers from my project data";
     document.querySelector(".chat-title h2").textContent = "Ask about my work";
   }
   $("chips").append(...SUGGESTIONS.map((text) => h("button", { type: "button", class: "chip", onclick: () => ask(text) }, text)));
@@ -338,7 +460,7 @@ function setUpChat() {
   addToThread(h("div", { class: "msg agent" },
     CONFIG.AGENT_URL
       ? "Hi, I am Sree's portfolio agent. Ask me about a project, a skill or a result, or paste a job description and I will show where Sree fits."
-      : "Hi. Ask about a technology, a skill or a result and I will find the matching projects. You can also paste a job description."));
+      : "Hi. Ask me about Sree's projects, experience, skills or awards, or paste a job description and I will show where her work overlaps."));
 }
 
 /* ---------- Wiring ---------- */

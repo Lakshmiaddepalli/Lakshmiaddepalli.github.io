@@ -10,5 +10,5 @@ export const CONFIG = {
 
   // Your photo: save it as site/assets/photo.jpg and set this to "assets/photo.jpg".
   // Empty = your initials show instead.
-  PHOTO: "",
+  PHOTO: "assets/photo.jpg",
 };
